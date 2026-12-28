@@ -157,7 +157,16 @@ retention_roi_app/
 
 ## 7. Quick Start
 
-### Option 1 — Docker Compose (Recommended)
+### Option 1 — Pre-Built Image from GitHub Container Registry (Fastest)
+
+```bash
+docker pull ghcr.io/mohamedarifq8-alt/retention-roi-platform:latest
+docker run -d --name retention-app -p 8000:8000 ghcr.io/mohamedarifq8-alt/retention-roi-platform:latest
+```
+
+* Stop container: `docker stop retention-app` | Restart: `docker start retention-app` | Logs: `docker logs retention-app`
+
+### Option 2 — Docker Compose (Recommended for Local Builds)
 
 ```bash
 git clone https://github.com/mohamedarifq8-alt/retention-roi-platform.git
@@ -168,7 +177,7 @@ docker compose up --build
 * Stop container: `docker compose down`
 * Trained `.rtnmodel` bundles persist automatically in `./custom_models/` across restarts.
 
-### Option 2 — Local Python (`venv`)
+### Option 3 — Local Python (`venv`)
 
 *(Python 3.10–3.12 recommended)*
 
