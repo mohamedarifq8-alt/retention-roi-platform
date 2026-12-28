@@ -50,6 +50,10 @@ Customers are ranked by **highest Expected Net ROI** rather than raw probability
 
 ---
 
+<img width="1897" height="950" alt="Screenshot 2026-12-23 001902" src="https://github.com/user-attachments/assets/f054ba05-394a-4a20-b235-b8ea77e76350" />
+
+<img width="1405" height="793" alt="Screenshot 2026-12-23 001915" src="https://github.com/user-attachments/assets/8972e12b-6660-4b90-8db2-d7fc7ccc50f6" />
+
 ## 3. Datasets & Strict Validation Methodology
 
 ### Dataset A — Primary Production Training (`WSDM - KKBox Subscription Churn`)
@@ -187,20 +191,3 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 * **Default Login:** `admin` / `retention2026` *(override securely via `APP_USER` and `APP_PASS` environment variables or a `.env` file).*
 
 ---
-
-## 8. Keywords
-`Customer Churn Prediction` · `Retention ROI Optimization` · `Tabular Machine Learning` · `Probability Calibration` · `Platt Scaling` · `Isotonic Regression` · `LightGBM` · `CatBoost` · `Optuna` · `Explainable AI` · `SHAP` · `DuckDB` · `PyArrow` · `Point-in-Time Feature Engineering` · `Data Leakage Prevention` · `Out-of-Time Validation` · `Data Contracts` · `PSI Data Drift Monitoring` · `A/B Testing` · `FastAPI` · `Docker` · `MLOps`
-
----
-
-<details>
-<summary><strong>ملخص سريع باللغة العربية (Arabic Overview)</strong></summary>
-
-منصة متكاملة للتنبؤ بمغادرة العملاء وتعظيم العائد المالي (`ROI`) من ميزانية الاحتفاظ:
-* **المشكلة:** نماذج التنبؤ التقليدية تقع في فخ `Accuracy` وتشوه الاحتمالات بسبب عدم التوازن، وتعتمد عتبة `0.50` بدون مراعاة قيمة العميل أو سقف الميزانية أو التسرب الزمني.
-* **الحل:** خط هندسة ميزات زمني صارم بـ `DuckDB` و`PyArrow` (`392.1M` سجل يومي) + دمج `LightGBM` و`CatBoost` مع معايرة معزولة + محسّن ميزانية مالي + تفسير عوامل القرار الفردية بـ `SHAP` + واجهة `FastAPI` مع دعم **Docker** وتكييف أي شركة جديدة وحفظ نموذجها في ملف `.rtnmodel`.
-* **أبرز النتائج المحققة:**
-  * على اختبار المستقبل الحقيقي (`KKBox` مارس 2017 — `970,960` عميل): `PR-AUC = 0.6015`، خفض خطأ المعايرة `Brier` من `0.1067` إلى **`0.0536`**، وصافي ربح **`+5,124,663`** (`+77%` فوق العتبة `0.50`).
-  * على شركة اتصالات مختلفة (`IBM Telco` — `7,043` عميل): **`ROC-AUC = 0.8300`**، `PR-AUC = 0.6183`، وتطابق معايرة مذهل في خطة الاستهداف (**`55.9%`** متوقع مقابل **`55.7%`** حقيقي).
-
-</details>
