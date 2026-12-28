@@ -191,3 +191,10 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 * **Default Login:** `admin` / `retention2026` *(override securely via `APP_USER` and `APP_PASS` environment variables or a `.env` file).*
 
 ---
+
+## 👨‍💻 Author
+**Mohammed Arif Mahyoub Haider**
+
+*Electrical Engineer - Computer and Industrial Control*
+
+---
