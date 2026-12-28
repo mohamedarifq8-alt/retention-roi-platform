@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Retention ROI & Churn Intelligence Platform</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --purple: #8b5cf6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  code {
+    font-family: Consolas, monospace;
+    background: rgba(59,130,246,0.14);
+    color: #93c5fd;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.86em;
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+  .hidden { display: none !important; }
+
+  /* Login View */
+  .login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(17, 24, 39, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+  .brand-pill {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .login-card h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .login-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
+  .form-control {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .form-control:focus { border-color: var(--primary); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-success { background: var(--success); color: #052e16; }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { background: var(--surface-2); }
+  .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .btn-full { width: 100%; padding: 12px; font-size: 15px; }
+  .hint-box {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(30, 41, 59, 0.7);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .err-msg {
+    background: rgba(239,68,68,0.16);
+    border: 1px solid rgba(239,68,68,0.4);
+    color: #fecaca;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  /* App Shell */
+  .topbar {
+    background: rgba(17, 24, 39, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(10px);
+  }
+  .topbar-title { display: flex; align-items: center; gap: 12px; }
+  .topbar-title h2 { font-size: 17px; font-weight: 800; }
+  .mode-badge {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .mode-LIVE { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+  .mode-DEMO { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+  .mode-CUSTOM_TRAINED { background: rgba(139,92,246,0.2); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.4); }
+  .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .container { max-width: 1380px; margin: 0 auto; padding: 24px 24px 48px 24px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .tab-btn {
+    padding: 9px 16px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .kpi-val { font-size: 24px; font-weight: 800; color: #fff; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .grid-2 { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .panel h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 14px; color: #e2e8f0; }
+
+  .slider-row { margin-bottom: 14px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .slider-head span:last-child { font-weight: 800; color: #93c5fd; direction: ltr; }
+  input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+  /* Table */
+  .table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .table-wrap { overflow-x: auto; max-height: 460px; border: 1px solid var(--border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid #1e293b; white-space: nowrap; }
+  th { background: #0f172a; color: #cbd5e1; font-weight: 700; position: sticky; top: 0; }
+  tbody tr { cursor: pointer; transition: 0.12s; }
+  tbody tr:hover { background: rgba(59,130,246,0.12); }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .tag-yes { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  .tag-no { background: rgba(148,163,184,0.18); color: #cbd5e1; }
+
+  /* Factor Drawer Modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 60;
+  }
+  .modal {
+    width: 100%;
+    max-width: 700px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .factor-bar-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 70px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 12.5px;
+  }
+  .bar-track { background: var(--bg); height: 14px; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .playbook-box {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0 18px 0;
+  }
+  .artifact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .artifact-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .model-info-banner {
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: #dbeafe;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .saved-models-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .saved-model-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .saved-model-card.active-card {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.35);
+  }
+  .saved-model-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .saved-model-meta {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .saved-model-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-purple:hover { background: #7c3aed; }
+  .tag-active { background: rgba(139, 92, 246, 0.24); color: #ddd6fe; border: 1px solid rgba(139, 92, 246, 0.45); }
+</style>
+</head>
+<body>
+
+<!-- ===== 1. LOGIN SCREEN ===== -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <span class="brand-pill">Enterprise Retention Intelligence</span>
+    <h1>منصة تحسين ميزانية الاحتفاظ بالعملاء</h1>
+    <p>سجّل الدخول للوصول إلى محرك التنبؤ الذكي، محاكي العائد المالي <code>ROI</code>، وتحليل عوامل القرار الفردية.</p>
+    <div id="loginError" class="err-msg hidden"></div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>اسم المستخدم</label>
+        <input id="loginUser" class="form-control" type="text" value="admin" required />
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input id="loginPass" class="form-control" type="password" value="retention2026" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">دخول إلى المنصة</button>
+    </form>
+    <div class="hint-box">
+      بيانات الدخول الافتراضية للتشغيل المحلي: <code>admin</code> / <code>retention2026</code>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. MAIN DASHBOARD ===== -->
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="topbar-title">
+      <h2>Retention ROI &amp; Churn Intelligence</h2>
+      <span id="modeBadge" class="mode-badge mode-DEMO">DEMO MODE</span>
+      <span id="userLabel" style="font-size:13px; color:var(--muted);"></span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-outline" onclick="reloadArtifacts()">تحديث الأوزان</button>
+      <button class="btn btn-outline" onclick="loadDemoData()">بيانات تجريبية</button>
+      <a class="btn btn-success" href="/api/export-csv?only_targeted=true">تصدير خطة الاستهداف CSV</a>
+      <button class="btn btn-danger" onclick="logout()">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tabDashboard', this)">1. لوحة القيادة ومحاكاة ROI</button>
+      <button class="tab-btn" onclick="switchTab('tabUpload', this)">2. تشغيل التوقعات على بيانات جديدة</button>
+      <button class="tab-btn" onclick="switchTab('tabAdapt', this)">3. تدريب وتكييف نموذج مخصص</button>
+      <button class="tab-btn" onclick="switchTab('tabArtifacts', this)">4. حالة ملفات الأوزان والتشغيل</button>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tabDashboard">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي العملاء المفحوصين</div>
+          <div class="kpi-val" id="kpiTotal">-</div>
+          <div class="kpi-sub">متوسط احتمال المغادرة: <strong id="kpiAvgProb">-</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">العملاء المستهدفون (ROI &gt; 0)</div>
+          <div class="kpi-val" id="kpiTargeted" style="color:#6ee7b7;">-</div>
+          <div class="kpi-sub">إجمالي المؤهلين إيجابياً: <strong id="kpiEligible">-</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">تكلفة الحملة الإجمالية</div>
+          <div class="kpi-val" id="kpiCost" style="color:#fcd34d;">-</div>
+          <div class="kpi-sub">الإيراد المتوقع إنقاذه: <strong id="kpiSaved">-</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">صافي الربح المتوقع (Net ROI)</div>
+          <div class="kpi-val" id="kpiProfit" style="color:#60a5fa;">-</div>
+          <div class="kpi-sub">مضاعف العائد: <strong id="kpiMult">-</strong></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Sliders -->
+        <div class="panel">
+          <h3>محاكي ميزانية الاحتفاظ التفاعلي</h3>
+          <div class="slider-row">
+            <div class="slider-head"><span>استخدام سقف ميزانية محدد؟</span></div>
+            <label style="font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="useBudgetCap" checked onchange="recalcROI()" />
+              تفعيل سقف الميزانية الشهري
+            </label>
+          </div>
+          <div class="slider-row" id="budgetSliderWrap">
+            <div class="slider-head"><span>سقف الميزانية</span><span id="valBudget">4,500</span></div>
+            <input type="range" id="rngBudget" min="300" max="150000" step="300" value="4500" oninput="updateLabels()" onchange="recalcROI()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>تكلفة العرض لكل عميل (Cost)</span><span id="valCost">30</span></div>
+            <input type="range" id="rngCost" min="5" max="150" step="5" value="30" oninput="updateLabels()" onchange="recalcROI()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>نسبة نجاح الاستبقاء (%)</span><span id="valSuccess">35%</span></div>
+            <input type="range" id="rngSuccess" min="10" max="80" step="5" value="35" oninput="updateLabels()" onchange="recalcROI()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>أفق البقاء بعد الإنقاذ (أشهر)</span><span id="valMonths">3</span></div>
+            <input type="range" id="rngMonths" min="1" max="12" step="1" value="3" oninput="updateLabels()" onchange="recalcROI()" />
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:8px;">
+            حرّك أي منزلق ليعيد المحرك ترتيب العملاء وحساب العائد الصافي لحظياً.
+          </p>
+        </div>
+
+        <!-- Customer Table + Chart -->
+        <div>
+          <div class="panel">
+            <h3>منحنى العائد الصافي لأعلى 30 عميلاً أولوية</h3>
+            <div id="roiChartBox" style="width:100%; height:170px;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="table-toolbar">
+              <h3 style="margin:0;">قائمة أولوية الاستهداف (اضغط على أي عميل لعرض تحليل العوامل)</h3>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input id="searchCustomer" class="form-control" style="width:190px; padding:7px 10px;" placeholder="بحث بـ Customer ID..." oninput="renderTable()" />
+                <label style="font-size:12.5px; display:flex; align-items:center; gap:5px;">
+                  <input type="checkbox" id="onlyTargetedChk" onchange="renderTable()" /> المستهدفون فقط
+                </label>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>معرّف العميل</th>
+                    <th>احتمال المغادرة</th>
+                    <th>القيمة الشهرية</th>
+                    <th>صافي ROI</th>
+                    <th>القرار</th>
+                    <th>التوصية التشغيلية</th>
+                  </tr>
+                </thead>
+                <tbody id="custTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RUN ON NEW DATA -->
+    <section id="tabUpload" class="hidden">
+      <div class="grid-2" style="grid-template-columns:1fr 1fr;">
+        <div class="panel">
+          <h3>أ) رفع ملف بيانات جاهز (CSV أو Parquet)</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+            مناسب للتشغيل الدوري السريع عندما تكون بيانات العملاء مجهزة مسبقاً وفق هيكل النموذج النشط حالياً.
+          </p>
+          <div id="activeModelBanner" class="model-info-banner"></div>
+          <form id="formScoreFeatures">
+            <div class="form-group">
+              <label>ملف البيانات (.parquet أو .csv)</label>
+              <input class="form-control" type="file" id="featFile" accept=".parquet,.csv" required />
+            </div>
+            <button type="submit" class="btn btn-primary">تشغيل التنبؤ وحساب ROI</button>
+          </form>
+          <div id="featUploadMsg" style="margin-top:12px; font-size:13px;"></div>
+        </div>
+
+        <div class="panel">
+          <h3>ب) التجهيز التلقائي من الجداول الخام</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+            ارفع الجداول الخام الأربعة بصيغة <code>.parquet</code> مع تحديد تاريخ التقييم ليقوم النظام بتجهيز الخصائص تلقائياً وتشغيل التنبؤ.
+          </p>
+          <form id="formScoreRaw">
+            <div class="form-group"><label>جدول العملاء المستهدفين (cohort.parquet)</label><input class="form-control" type="file" id="rawCohort" accept=".parquet" required /></div>
+            <div class="form-group"><label>جدول ملفات العملاء (members.parquet)</label><input class="form-control" type="file" id="rawMembers" accept=".parquet" required /></div>
+            <div class="form-group"><label>جدول المعاملات (transactions.parquet)</label><input class="form-control" type="file" id="rawTx" accept=".parquet" required /></div>
+            <div class="form-group"><label>جدول سجل النشاط (user_logs.parquet)</label><input class="form-control" type="file" id="rawLogs" accept=".parquet" required /></div>
+            <div class="form-group"><label>تاريخ القطع الزمني (Evaluation Date)</label><input class="form-control" type="date" id="rawCutoff" value="2017-02-28" required /></div>
+            <button type="submit" class="btn btn-primary">تجهيز البيانات وتشغيل التنبؤ</button>
+          </form>
+          <div id="rawUploadMsg" style="margin-top:12px; font-size:13px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ADAPT TO NEW COMPANY -->
+    <section id="tabAdapt" class="hidden">
+      <div class="panel">
+        <h3>تدريب وتكييف النظام على بيانات شركة أخرى</h3>
+        <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:12px;">
+          يمكنك تكييف المنصة للعمل على بيانات أي مؤسسة أو قطاع مختلف (اتصالات، بنوك، اشتراكات، تجارة إلكترونية).
+          ارفع ملف البيانات وحدد الأعمدة الأساسية ليقوم المحرك ببناء نموذج مخصص ومعايرة الاحتمالات وحساب العائد المالي فوراً:
+        </p>
+        <form id="formInspectCustom" style="display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin-bottom:18px;">
+          <div class="form-group" style="margin:0; flex:1; min-width:240px;">
+            <label>ملف بيانات الشركة الجديدة (.csv أو .parquet)</label>
+            <input class="form-control" type="file" id="customFile" accept=".csv,.parquet" required />
+          </div>
+          <button type="submit" class="btn btn-outline">قراءة الأعمدة</button>
+        </form>
+
+        <form id="formTrainCustom" class="hidden">
+          <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+            <div class="form-group"><label>عمود معرّف العميل (ID)</label><select id="mapId" class="form-control"></select></div>
+            <div class="form-group"><label>عمود الهدف (0 / 1 Churn)</label><select id="mapTarget" class="form-control"></select></div>
+            <div class="form-group"><label>عمود القيمة الشهرية (اختياري)</label><select id="mapValue" class="form-control"></select></div>
+            <div class="form-group"><label>عمود التاريخ للتقسيم الزمني (اختياري)</label><select id="mapTime" class="form-control"></select></div>
+          </div>
+          <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); margin-top:-6px; margin-bottom:14px;">
+            <div class="form-group" style="margin:0;">
+              <label>اسم النموذج المخصص للحفظ</label>
+              <input id="customModelName" class="form-control" type="text" placeholder="مثال: نموذج قطاع الاتصالات 2026" />
+            </div>
+            <div class="form-group" style="margin:0; display:flex; align-items:end; padding-bottom:10px;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:13px;">
+                <input type="checkbox" id="saveCustomModelChk" checked />
+                حفظ النموذج تلقائياً في مكتبة الأوزان لإعادة استخدامه لاحقاً
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">تدريب ومعايرة النموذج للشركة الجديدة</button>
+        </form>
+        <div id="customTrainResult" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARTIFACTS STATUS -->
+    <section id="tabArtifacts" class="hidden">
+      <div class="panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+          <h3 style="margin:0;">ملفات الأوزان المطلوبة للتشغيل الإنتاجي المباشر</h3>
+          <button class="btn btn-success btn-sm" onclick="reloadArtifacts()">تفعيل النموذج الإنتاجي الأساسي</button>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+          أدخل ملفات الأوزان وحزم التشغيل المطلوبة داخل مجلد <code>model_artifacts/</code> ثم اضغط "تحديث الأوزان" ليتحول النظام تلقائياً إلى وضع <code>LIVE</code>.
+        </p>
+        <div id="artifactsList" class="artifact-grid"></div>
+      </div>
+
+      <div class="panel">
+        <h3>مكتبة النماذج المخصصة المحفوظة (<code>.rtnmodel</code>)</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+          كل نموذج تدربه في التبويب 3 يُحفظ كملف واحد جاهز داخل <code>custom_models/</code> ويمكنك تفعيله لاحقاً دون إعادة التدريب، أو تحميله ونقله لجهاز آخر.
+        </p>
+        <form id="formImportModel" style="display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin-bottom:14px;">
+          <div class="form-group" style="margin:0; flex:1; min-width:240px;">
+            <label>استيراد ملف نموذج مخصص (<code>.rtnmodel</code>)</label>
+            <input class="form-control" type="file" id="importModelFile" accept=".rtnmodel" required />
+          </div>
+          <button type="submit" class="btn btn-purple btn-sm" style="height:42px; padding:0 18px;">استيراد إلى المكتبة</button>
+        </form>
+        <div id="savedModelBanner" style="margin-bottom:10px;"></div>
+        <div id="savedModelsList" class="saved-models-list"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== 3. FACTOR EXPLAINABILITY MODAL ===== -->
+<div id="factorModal" class="modal-bg hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 id="modalTitle" style="font-size:17px; font-weight:800;">تحليل قرار العميل</h3>
+      <button class="btn btn-outline" onclick="closeModal()">إغلاق</button>
+    </div>
+    <div class="kpi-grid" style="grid-template-columns:repeat(3, 1fr); margin-bottom:12px;">
+      <div class="kpi-card" style="padding:12px;"><div class="kpi-label">احتمال المغادرة المعاير</div><div class="kpi-val" style="font-size:19px;" id="mProb">-</div></div>
+      <div class="kpi-card" style="padding:12px;"><div class="kpi-label">القيمة الشهرية</div><div class="kpi-val" style="font-size:19px;" id="mVal">-</div></div>
+      <div class="kpi-card" style="padding:12px;"><div class="kpi-label">صافي ROI المتوقع</div><div class="kpi-val" style="font-size:19px;" id="mRoi">-</div></div>
+    </div>
+    <div class="playbook-box">
+      <div style="font-weight:800; color:#6ee7b7; margin-bottom:4px;" id="mActionTitle">-</div>
+      <div style="font-size:13px; color:#e2e8f0;" id="mPlaybook">-</div>
+    </div>
+    <h4 style="font-size:14px; margin-bottom:10px; color:#cbd5e1;">أهم العوامل المؤثرة في التوقع:</h4>
+    <div id="mDrivers"></div>
+  </div>
+</div>
+
+<script>
+let CURRENT_RECORDS = [];
+let ACTIVE_MODEL = null;
+
+function esc(str) {
+  return String(str ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+}
+
+function getRoiParams() {
+  const useCap = document.getElementById("useBudgetCap").checked;
+  return {
+    ltv_months: parseFloat(document.getElementById("rngMonths").value),
+    success_rate: parseFloat(document.getElementById("rngSuccess").value) / 100.0,
+    offer_cost: parseFloat(document.getElementById("rngCost").value),
+    budget_limit: useCap ? parseFloat(document.getElementById("rngBudget").value) : null,
+  };
+}
+
+function updateLabels() {
+  document.getElementById("valBudget").textContent = Number(document.getElementById("rngBudget").value).toLocaleString();
+  document.getElementById("valCost").textContent = document.getElementById("rngCost").value;
+  document.getElementById("valSuccess").textContent = document.getElementById("rngSuccess").value + "%";
+  document.getElementById("valMonths").textContent = document.getElementById("rngMonths").value;
+}
+
+function setModeBadge(mode, activeModel) {
+  if (activeModel) ACTIVE_MODEL = activeModel;
+  const b = document.getElementById("modeBadge");
+  b.className = "mode-badge mode-" + mode;
+  if (mode === "LIVE") {
+    b.textContent = "LIVE PRODUCTION MODEL";
+  } else if (mode === "CUSTOM_TRAINED") {
+    const nm = (ACTIVE_MODEL && ACTIVE_MODEL.name) ? ACTIVE_MODEL.name : "CUSTOM";
+    const shortNm = nm.length > 26 ? nm.slice(0, 26) + "…" : nm;
+    b.textContent = `CUSTOM: ${shortNm}`;
+  } else {
+    b.textContent = "DEMO MODE";
+  }
+  renderActiveModelBanner();
+}
+
+function renderActiveModelBanner() {
+  const el = document.getElementById("activeModelBanner");
+  if (!el || !ACTIVE_MODEL) return;
+  const idCol = ACTIVE_MODEL.id_col || "تلقائي";
+  const valCol = ACTIVE_MODEL.value_col || "قيمة افتراضية";
+  const feats = ACTIVE_MODEL.features_count || 0;
+  el.innerHTML = `
+    <strong>النموذج النشط حالياً:</strong> ${esc(ACTIVE_MODEL.name)}
+    <br/>
+    عمود المعرّف: <code>${esc(idCol)}</code> | عمود القيمة الشهرية: <code>${esc(valCol)}</code> | عدد الميزات المطلوبة: <strong>${feats}</strong>
+  `;
+}
+
+function renderArtifacts(artMap) {
+  const el = document.getElementById("artifactsList");
+  el.innerHTML = Object.entries(artMap || {}).map(([name, ok]) => `
+    <div class="artifact-item">
+      <span>${esc(name)}</span>
+      <span class="tag ${ok ? 'tag-yes' : 'tag-no'}">${ok ? 'جاهز ✓' : 'مفقود'}</span>
+    </div>
+  `).join("");
+}
+
+function renderSavedModels(models) {
+  const el = document.getElementById("savedModelsList");
+  if (!el) return;
+  if (!models || !models.length) {
+    el.innerHTML = `<div style="font-size:13px; color:var(--muted); padding:8px 0;">لا توجد نماذج مخصصة محفوظة بعد. درّب نموذجاً من التبويب 3 مع تفعيل خيار الحفظ التلقائي، أو استورد ملف <code>.rtnmodel</code>.</div>`;
+    return;
+  }
+  el.innerHTML = models.map(m => {
+    const met = m.metrics || {};
+    const encSlug = encodeURIComponent(m.slug);
+    const activeClass = m.is_active ? "saved-model-card active-card" : "saved-model-card";
+    return `
+      <div class="${activeClass}">
+        <div class="saved-model-head">
+          <strong style="font-size:14.5px; color:#f8fafc;">${esc(m.model_name)}</strong>
+          ${m.is_active ? `<span class="tag tag-active">نشط حالياً</span>` : `<span class="tag tag-no">${esc(m.file_size_kb ?? 0)} KB</span>`}
+        </div>
+        <div class="saved-model-meta">
+          التاريخ: <code>${esc(m.created_at || "-")}</code> | الأعمدة: <strong>${esc(m.features_count ?? "-")}</strong><br/>
+          المعرّف: <code>${esc(m.id_col || "-")}</code> | القيمة: <code>${esc(m.value_col || "افتراضي")}</code><br/>
+          <code>PR-AUC: ${esc(met.test_pr_auc ?? "-")}</code> | <code>ROC-AUC: ${esc(met.test_roc_auc ?? "-")}</code> | <code>Brier: ${esc(met.test_brier ?? "-")}</code>
+        </div>
+        <div class="saved-model-actions">
+          <button class="btn btn-purple btn-sm" onclick="activateSavedModel('${encSlug}')" ${m.is_active ? "disabled style='opacity:0.6;cursor:default;'" : ""}>${m.is_active ? "مفعّل ✓" : "تفعيل"}</button>
+          <a class="btn btn-outline btn-sm" style="text-decoration:none;" href="/api/custom-models/${encSlug}/download">تحميل .rtnmodel</a>
+          <button class="btn btn-danger btn-sm" onclick="deleteSavedModel('${encSlug}', '${esc(m.model_name).replace(/'/g, "")}')">حذف</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function applyDashboardData(data) {
+  if (!data) return;
+  setModeBadge(data.mode, data.active_model);
+  const k = data.kpis;
+  document.getElementById("kpiTotal").textContent = k.total_customers.toLocaleString();
+  document.getElementById("kpiAvgProb").textContent = k.avg_churn_prob_pct + "%";
+  document.getElementById("kpiTargeted").textContent = k.targeted_customers.toLocaleString();
+  document.getElementById("kpiEligible").textContent = k.eligible_positive_roi.toLocaleString();
+  document.getElementById("kpiCost").textContent = k.total_campaign_cost.toLocaleString();
+  document.getElementById("kpiSaved").textContent = k.expected_saved_revenue.toLocaleString();
+  document.getElementById("kpiProfit").textContent = k.expected_net_profit.toLocaleString();
+  document.getElementById("kpiMult").textContent = k.roi_multiple + "x";
+
+  CURRENT_RECORDS = data.records || [];
+  renderTable();
+  renderRoiChart();
+}
+
+function renderRoiChart() {
+  const box = document.getElementById("roiChartBox");
+  const top = CURRENT_RECORDS.slice(0, 30);
+  if (!top.length) { box.innerHTML = ""; return; }
+  const maxVal = Math.max(...top.map(r => Math.abs(r.expected_net_roi)), 1);
+  const w = 760, h = 155, pad = 16;
+  const bw = (w - pad * 2) / top.length - 4;
+  const bars = top.map((r, i) => {
+    const bh = Math.max(4, (Math.max(0, r.expected_net_roi) / maxVal) * (h - 34));
+    const x = pad + i * ((w - pad * 2) / top.length);
+    const y = h - 18 - bh;
+    const fill = r.targeted ? "#10b981" : "#475569";
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}"><title>${r.customer_id}: ROI=${r.expected_net_roi}</title></rect>`;
+  }).join("");
+  box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:100%;">${bars}<line x1="${pad}" y1="${h-18}" x2="${w-pad}" y2="${h-18}" stroke="#334155" stroke-width="1.5"/></svg>`;
+}
+
+function renderTable() {
+  const q = document.getElementById("searchCustomer").value.trim().toLowerCase();
+  const onlyTarg = document.getElementById("onlyTargetedChk").checked;
+  const filtered = CURRENT_RECORDS.filter(r => {
+    if (onlyTarg && !r.targeted) return false;
+    if (q && !r.customer_id.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const tbody = document.getElementById("custTableBody");
+  tbody.innerHTML = filtered.slice(0, 120).map(r => `
+    <tr onclick="openExplain('${encodeURIComponent(r.customer_id)}')">
+      <td>${r.rank}</td>
+      <td><code>${r.customer_id}</code></td>
+      <td><strong>${(r.churn_prob * 100).toFixed(1)}%</strong></td>
+      <td>${r.monthly_val}</td>
+      <td style="color:${r.expected_net_roi > 0 ? '#6ee7b7' : '#fca5a5'}; font-weight:700;">${r.expected_net_roi}</td>
+      <td><span class="tag ${r.targeted ? 'tag-yes' : 'tag-no'}">${r.targeted ? 'استهداف ✓' : 'تجاهل'}</span></td>
+      <td>${r.action_title}</td>
+    </tr>
+  `).join("");
+}
+
+async function openExplain(encodedId) {
+  const res = await fetch(`/api/explain/${encodedId}`);
+  if (!res.ok) return;
+  const d = await res.json();
+  document.getElementById("modalTitle").textContent = `تحليل العوامل للعميل: ${d.customer_id}`;
+  document.getElementById("mProb").textContent = (d.churn_prob * 100).toFixed(2) + "%";
+  document.getElementById("mVal").textContent = d.monthly_val;
+  document.getElementById("mRoi").textContent = d.expected_net_roi;
+  document.getElementById("mActionTitle").textContent = d.recommendation.title_ar;
+  document.getElementById("mPlaybook").textContent = d.recommendation.playbook_ar;
+
+  const maxAbs = Math.max(...d.drivers.map(x => Math.abs(x.impact)), 0.1);
+  document.getElementById("mDrivers").innerHTML = d.drivers.map(dr => {
+    const pct = Math.min(100, (Math.abs(dr.impact) / maxAbs) * 100);
+    const color = dr.impact > 0 ? "#ef4444" : "#10b981";
+    const sign = dr.impact > 0 ? "+" : "";
+    return `
+      <div class="factor-bar-row">
+        <div><code>${dr.feature}</code> <span style="color:var(--muted);">= ${dr.value}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+        <div style="text-align:left; font-weight:700; color:${color}; direction:ltr;">${sign}${dr.impact}</div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("factorModal").classList.remove("hidden");
+}
+function closeModal() { document.getElementById("factorModal").classList.add("hidden"); }
+
+function switchTab(tabId, btn) {
+  ["tabDashboard", "tabUpload", "tabAdapt", "tabArtifacts"].forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", id !== tabId);
+  });
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+async function recalcROI() {
+  document.getElementById("budgetSliderWrap").classList.toggle("hidden", !document.getElementById("useBudgetCap").checked);
+  const res = await fetch("/api/recalculate-roi", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(getRoiParams()),
+  });
+  if (res.ok) applyDashboardData(await res.json());
+}
+
+async function loadDemoData() {
+  const res = await fetch("/api/load-demo", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(getRoiParams()),
+  });
+  if (res.ok) applyDashboardData(await res.json());
+}
+
+async function reloadArtifacts() {
+  const res = await fetch("/api/reload-artifacts", { method: "POST" });
+  if (res.ok) {
+    const d = await res.json();
+    setModeBadge(d.engine_mode, d.active_model);
+    renderArtifacts(d.artifacts);
+    if (d.custom_models) renderSavedModels(d.custom_models);
+    const b = document.getElementById("savedModelBanner");
+    if (b) {
+      b.innerHTML = d.loaded
+        ? `<div class="playbook-box" style="margin:6px 0;">تم تفعيل النموذج الإنتاجي الأساسي بنجاح (<code>LIVE</code>).</div>`
+        : `<div class="err-msg">بعض ملفات الأوزان غير موجودة بعد في <code>model_artifacts/</code>.</div>`;
+    }
+  }
+}
+
+async function activateSavedModel(encSlug) {
+  const res = await fetch(`/api/custom-models/${encSlug}/activate`, { method: "POST" });
+  const d = await res.json();
+  if (!res.ok) { alert(d.detail || "تعذّر تفعيل النموذج"); return; }
+  setModeBadge(d.active_model.mode, d.active_model);
+  renderSavedModels(d.custom_models);
+  document.getElementById("savedModelBanner").innerHTML = `
+    <div class="playbook-box" style="margin:6px 0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+      <span>تم تفعيل النموذج <strong>${esc(d.active_model.name)}</strong> بنجاح! جاهز لتشغيل التوقعات دون إعادة تدريب.</span>
+      <button class="btn btn-primary btn-sm" onclick="switchTab('tabUpload', document.querySelectorAll('.tab-btn')[1])">الانتقال لتشغيل التوقعات (التبويب 2)</button>
+    </div>
+  `;
+}
+
+async function deleteSavedModel(encSlug, displayName) {
+  if (!confirm(`هل أنت متأكد من حذف النموذج المحفوظ: ${displayName}؟`)) return;
+  const res = await fetch(`/api/custom-models/${encSlug}`, { method: "DELETE" });
+  const d = await res.json();
+  if (!res.ok) { alert(d.detail || "تعذّر الحذف"); return; }
+  setModeBadge(d.active_model.mode, d.active_model);
+  renderSavedModels(d.custom_models);
+  document.getElementById("savedModelBanner").innerHTML = `<div class="playbook-box" style="margin:6px 0;">تم حذف النموذج بنجاح.</div>`;
+}
+
+async function saveCurrentInMemoryModel() {
+  const nm = document.getElementById("customModelName").value.trim();
+  const res = await fetch("/api/custom-models/save", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ model_name: nm || null }),
+  });
+  const d = await res.json();
+  if (!res.ok) { alert(d.detail || "تعذّر الحفظ"); return; }
+  setModeBadge(d.active_model.mode, d.active_model);
+  renderSavedModels(d.custom_models);
+  const btn = document.getElementById("btnManualSaveCustom");
+  if (btn) { btn.textContent = "تم الحفظ في المكتبة ✓"; btn.disabled = true; }
+}
+
+document.getElementById("formImportModel").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const banner = document.getElementById("savedModelBanner");
+  const fileEl = document.getElementById("importModelFile");
+  if (!fileEl.files.length) return;
+  banner.innerHTML = `<span style="font-size:13px; color:var(--muted);">جاري استيراد النموذج...</span>`;
+  const fd = new FormData();
+  fd.append("file", fileEl.files[0]);
+  const res = await fetch("/api/custom-models/import", { method: "POST", body: fd });
+  const d = await res.json();
+  if (!res.ok) {
+    banner.innerHTML = `<div class="err-msg">${esc(d.detail || "فشل الاستيراد")}</div>`;
+    return;
+  }
+  renderSavedModels(d.custom_models);
+  fileEl.value = "";
+  banner.innerHTML = `<div class="playbook-box" style="margin:6px 0;">تم استيراد النموذج <strong>${esc(d.imported_model.model_name)}</strong> بنجاح! اضغط "تفعيل" لاستخدامه.</div>`;
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("loginError");
+  errEl.classList.add("hidden");
+  const res = await fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      username: document.getElementById("loginUser").value,
+      password: document.getElementById("loginPass").value,
+    }),
+  });
+  if (!res.ok) {
+    const d = await res.json();
+    errEl.textContent = d.detail || "خطأ في الدخول";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const d = await res.json();
+  enterApp(d.username, d.engine_mode, d.active_model, d.artifacts, d.custom_models, d.initial_data);
+});
+
+async function logout() {
+  await fetch("/api/logout", { method: "POST" });
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("loginView").classList.remove("hidden");
+}
+
+function enterApp(username, mode, activeModel, artifacts, customModels, data) {
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+  document.getElementById("userLabel").textContent = `المستخدم: ${username}`;
+  setModeBadge(mode, activeModel);
+  renderArtifacts(artifacts);
+  renderSavedModels(customModels || []);
+  if (data) applyDashboardData(data);
+}
+
+// Upload Prepared Features
+document.getElementById("formScoreFeatures").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("featUploadMsg");
+  msg.textContent = "جاري الفحص والتنبؤ...";
+  const fd = new FormData();
+  fd.append("file", document.getElementById("featFile").files[0]);
+  const p = getRoiParams();
+  fd.append("ltv_months", p.ltv_months);
+  fd.append("success_rate", p.success_rate);
+  fd.append("offer_cost", p.offer_cost);
+  if (p.budget_limit !== null) fd.append("budget_limit", p.budget_limit);
+
+  const res = await fetch("/api/score-features", { method: "POST", body: fd });
+  const d = await res.json();
+  if (!res.ok) { msg.innerHTML = `<span style="color:#fca5a5;">${d.detail}</span>`; return; }
+  applyDashboardData(d);
+  msg.innerHTML = `<span style="color:#6ee7b7;">تم التنبؤ بنجاح! انتقل للوحة القيادة لرؤية النتائج.</span>`;
+});
+
+// Upload Raw 4 Tables
+document.getElementById("formScoreRaw").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("rawUploadMsg");
+  msg.textContent = "جاري تجهيز البيانات وتشغيل التنبؤ...";
+  const fd = new FormData();
+  fd.append("cohort_file", document.getElementById("rawCohort").files[0]);
+  fd.append("members_file", document.getElementById("rawMembers").files[0]);
+  fd.append("tx_file", document.getElementById("rawTx").files[0]);
+  fd.append("logs_file", document.getElementById("rawLogs").files[0]);
+  fd.append("cutoff_date", document.getElementById("rawCutoff").value);
+  const p = getRoiParams();
+  fd.append("ltv_months", p.ltv_months);
+  fd.append("success_rate", p.success_rate);
+  fd.append("offer_cost", p.offer_cost);
+  if (p.budget_limit !== null) fd.append("budget_limit", p.budget_limit);
+
+  const res = await fetch("/api/score-raw", { method: "POST", body: fd });
+  const d = await res.json();
+  if (!res.ok) { msg.innerHTML = `<span style="color:#fca5a5;">${d.detail}</span>`; return; }
+  applyDashboardData(d);
+  msg.innerHTML = `<span style="color:#6ee7b7;">تم تجهيز البيانات والتنبؤ بنجاح!</span>`;
+});
+
+// New Company Adapter: Step 1 Inspect
+document.getElementById("formInspectCustom").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData();
+  fd.append("file", document.getElementById("customFile").files[0]);
+  const res = await fetch("/api/inspect-custom-file", { method: "POST", body: fd });
+  const d = await res.json();
+  if (!res.ok) { alert(d.detail); return; }
+
+  const fillSel = (id, cols, allowEmpty) => {
+    const el = document.getElementById(id);
+    el.innerHTML = (allowEmpty ? `<option value="">-- بدون --</option>` : "") +
+      cols.map(c => `<option value="${c}">${c}</option>`).join("");
+  };
+  fillSel("mapId", d.columns, false);
+  fillSel("mapTarget", d.columns, false);
+  fillSel("mapValue", d.columns, true);
+  fillSel("mapTime", d.columns, true);
+  document.getElementById("formTrainCustom").classList.remove("hidden");
+});
+
+// New Company Adapter: Step 2 Train
+document.getElementById("formTrainCustom").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const resBox = document.getElementById("customTrainResult");
+  resBox.textContent = "جاري تدريب ومعايرة النموذج المخصص...";
+  const fd = new FormData();
+  fd.append("id_col", document.getElementById("mapId").value);
+  fd.append("target_col", document.getElementById("mapTarget").value);
+  fd.append("value_col", document.getElementById("mapValue").value);
+  fd.append("time_col", document.getElementById("mapTime").value);
+  fd.append("model_name", document.getElementById("customModelName").value.trim());
+  fd.append("save_model", document.getElementById("saveCustomModelChk").checked ? "true" : "false");
+  const p = getRoiParams();
+  fd.append("ltv_months", p.ltv_months);
+  fd.append("success_rate", p.success_rate);
+  fd.append("offer_cost", p.offer_cost);
+  if (p.budget_limit !== null) fd.append("budget_limit", p.budget_limit);
+
+  const res = await fetch("/api/train-custom", { method: "POST", body: fd });
+  const d = await res.json();
+  if (!res.ok) { resBox.innerHTML = `<span style="color:#fca5a5;">${esc(d.detail)}</span>`; return; }
+
+  applyDashboardData(d.data);
+  if (d.custom_models) renderSavedModels(d.custom_models);
+  const m = d.metrics;
+  const savedInfo = d.saved_model
+    ? `<br/>تم حفظ النموذج تلقائياً باسم: <strong>${esc(d.saved_model.model_name)}</strong> (ملف <code>${esc(d.saved_model.slug)}.rtnmodel</code> في التبويب 4).`
+    : `<br/><button id="btnManualSaveCustom" class="btn btn-purple btn-sm" style="margin-top:8px;" onclick="saveCurrentInMemoryModel()">حفظ هذا النموذج في المكتبة الآن</button>`;
+  resBox.innerHTML = `
+    <div class="playbook-box">
+      <strong>تم تدريب نموذج الشركة الجديدة بنجاح (${esc(m.split_type)}):</strong>
+      الصفوف: ${m.rows_total.toLocaleString()} | نسبة المغادرة: ${m.churn_rate_pct}% |
+      <code>PR-AUC: ${m.test_pr_auc}</code> | <code>ROC-AUC: ${m.test_roc_auc}</code> | <code>Brier: ${m.test_brier}</code>
+      <br/>تم تحديث لوحة القيادة الأولى مباشرة، وتبويب التوقعات الجديدة جاهز لاستقبال ملفات هذه الشركة!${savedInfo}
+    </div>
+  `;
+});
+
+// Check existing session on load
+(async function init() {
+  updateLabels();
+  const res = await fetch("/api/status");
+  if (res.ok) {
+    const d = await res.json();
+    if (d.authenticated) {
+      enterApp(d.username, d.engine_mode, d.active_model, d.artifacts, d.custom_models, d.data);
+    }
+  }
+})();
+</script>
+</body>
+</html>

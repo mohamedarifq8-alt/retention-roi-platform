@@ -1,0 +1,13 @@
+services:
+  retention-app:
+    build: .
+    container_name: retention-roi-platform
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_USER=${APP_USER:-admin}
+      - APP_PASS=${APP_PASS:-retention2026}
+    volumes:
+      - ./custom_models:/app/custom_models
+      - ./model_artifacts:/app/model_artifacts
+    restart: unless-stopped

@@ -1,0 +1,34 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Archives and local data files
+*.zip
+*.7z
+*.tar.gz
+*.csv
+*.parquet
+
+# Local user-trained custom models (keep directory via .gitkeep)
+custom_models/*.rtnmodel
+custom_models/*.meta.json
+!custom_models/.gitkeep
+
+# Training notebook (kept private by default for white-labeled distribution)
+# Remove this line if you want to publish the training notebook for a portfolio
+*.ipynb
+
+# Environment secrets and editor/OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
